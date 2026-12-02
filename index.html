@@ -138,6 +138,7 @@ html[data-lang=en] [lang=es],html:not([data-lang=en]) [lang=en]{display:none}
 .places button[aria-pressed=true]{border-color:var(--amber);color:var(--amber)}
 /* about */
 .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,64px);padding-bottom:clamp(48px,7vw,112px)}
+.essay{max-width:60ch;padding-block:clamp(40px,6vw,88px)}.essay h3{font:500 clamp(36px,4.5vw,60px)/.95 Archivo,sans-serif;font-stretch:66%;margin:0 0 18px}.essay p{font-size:18px;line-height:1.6;margin:0 0 14px;color:var(--soft)}.essay p:nth-last-child(-n+2){color:inherit}
 .about h3{font:500 clamp(36px,4.5vw,60px)/.95 Archivo,sans-serif;font-stretch:66%;margin:0 0 14px}
 .about p{margin:0 0 12px;color:var(--soft);font-size:17px;max-width:46ch}
 .pend{display:inline-block;font-size:13px;color:var(--amber);border:1px solid currentColor;padding:2px 8px;border-radius:2px;margin-bottom:12px}
@@ -191,6 +192,7 @@ dialog button{position:fixed;top:max(16px,env(safe-area-inset-top,0px));left:16p
 <div class="card" id="card" aria-live="polite"><header><div><h4 id="cname"></h4><div class="meta" id="cmeta"></div></div><button type="button" class="x" id="cx" aria-label="Cerrar / Close">×</button></header><div class="strip" id="strip"></div><div class="nav"><button type="button" id="prev" aria-label="Anterior / Previous">←</button><span id="count"></span><button type="button" id="nxt" aria-label="Siguiente / Next">→</button></div></div>
 <div class="places" id="places"></div>
 </div>
+<div class="essay"><h3><span lang="es">Estar</span><span lang="en">Being there</span></h3><p lang="es">Viajar no es moverse. Se puede recorrer el mundo entero sin haber estado en ningún lado, y se puede vivir años en un lugar sin llegar nunca. Estar es otra cosa: es quedarse, involucrarse, dejar que el lugar te cambie un poco.</p><p lang="en">Travelling is not moving. You can cross the whole world without having been anywhere, and you can live for years in a place without ever arriving. Being there is something else: staying, getting involved, letting the place change you a little.</p><p lang="es">Conocer nos hace humanos. Cada lugar nuevo achica la distancia con el otro y pone a prueba lo que creíamos saber. Casi siempre descubrimos que lo que pensábamos no coincidía del todo con la realidad. No porque estuviéramos equivocados, sino porque había otra cosa que todavía no habíamos visto.</p><p lang="en">Knowing others makes us human. Every new place shortens the distance to the other and tests what we thought we knew. Almost always we find that what we believed did not quite match reality. Not because we were wrong, but because there was something else we had not yet seen.</p><p lang="es">De eso se aprende. Se aprende del lugar, de la gente, de lo que nos rodea. Pero sobre todas las cosas, se aprende de uno mismo.</p><p lang="en">That is where learning happens. We learn from the place, from the people, from what surrounds us. But above all, we learn about ourselves.</p><p lang="es">Este mapa no marca los lugares que visité. Marca los lugares donde estuve.</p><p lang="en">This map does not mark the places I visited. It marks the places where I was.</p></div>
 </div></div></section>
 
 <section id="v-quien" data-view="quien"><div class="slot"></div><div class="g"><div class="wrap">
@@ -222,11 +224,11 @@ const C=[
 {n:'−1',name:T('Jordania','Jordan'),yrs:'2022 – 2023',imgs:R36('jo')},
 {n:'0',name:'Mozambique',yrs:T('2023 – hoy','2023 – today'),imgs:R36('mz')}];
 const PL=[
-{k:'uy',name:'Uruguay',meta:T('Capítulo −4 · 1988 – 2020','Chapter −4 · 1988 – 2020'),lon:-56.2,lat:-34.9,route:1,pool:R36('uy','t')},
-{k:'cd',name:'Congo',meta:T('Capítulo −3 · 2020 – 2021','Chapter −3 · 2020 – 2021'),lon:29.2,lat:-1.7,route:2,pool:R36('cd','t')},
-{k:'es',name:T('España','Spain'),meta:T('Capítulo −2 · 2021 – 2022','Chapter −2 · 2021 – 2022'),lon:2.2,lat:41.4,route:3,pool:R36('es','t')},
-{k:'jo',name:T('Jordania','Jordan'),meta:T('Capítulo −1 · 2022 – 2023','Chapter −1 · 2022 – 2023'),lon:35.9,lat:31.9,route:4,pool:R36('jo','t')},
-{k:'mz',name:'Mozambique',meta:T('Capítulo 0 · 2023 – hoy','Chapter 0 · 2023 – today'),lon:40.5,lat:-13,route:5,pool:R36('mz','t')}];
+{k:'uy',name:'Uruguay',meta:T('Capítulo −4 · 1988 – 2020','Chapter −4 · 1988 – 2020'),lon:-56.2,lat:-34.9,route:1,pool:Array.from({length:8},(_,i)=>`m/uy-${pad(i+1)}t.jpg`)},
+{k:'cd',name:'Congo',meta:T('Capítulo −3 · 2020 – 2021','Chapter −3 · 2020 – 2021'),lon:29.2,lat:-1.7,route:2,pool:Array.from({length:8},(_,i)=>`m/cd-${pad(i+1)}t.jpg`)},
+{k:'es',name:T('España','Spain'),meta:T('Capítulo −2 · 2021 – 2022','Chapter −2 · 2021 – 2022'),lon:2.2,lat:41.4,route:3,pool:Array.from({length:8},(_,i)=>`m/es-${pad(i+1)}t.jpg`)},
+{k:'jo',name:T('Jordania','Jordan'),meta:T('Capítulo −1 · 2022 – 2023','Chapter −1 · 2022 – 2023'),lon:35.9,lat:31.9,route:4,pool:Array.from({length:8},(_,i)=>`m/jo-${pad(i+1)}t.jpg`)},
+{k:'mz',name:'Mozambique',meta:T('Capítulo 0 · 2023 – hoy','Chapter 0 · 2023 – today'),lon:40.5,lat:-13,route:5,pool:Array.from({length:8},(_,i)=>`m/mz-${pad(i+1)}t.jpg`)}];
 PL.forEach(p=>{p.pool=shuffle(p.pool);p.i=0});
 /* pages */
 $('chapters').innerHTML=C.map(c=>`<article class="chap"><div class="side"><div class="n disp${c.inf?' inf':''}">${c.n}</div><h3>${c.name}</h3><div class="yrs">${c.yrs}</div></div><div class="flow">${c.imgs.map((s,i)=>`<img class="rv${i===0?' zoom':''}" loading="lazy" src="${s}" alt="">`).join('')}</div></article>`).join('');
@@ -280,7 +282,7 @@ const strip=$('strip');
 const count=()=>{const n=strip.children.length;if(!n)return;const i=Math.round(strip.scrollLeft/(strip.children[0].offsetWidth+8));$('count').textContent=`${Math.min(n,i+1)} / ${n}`};
 const open=(k,start)=>{const p=PL.find(x=>x.k===k);if(!p)return;sel=k;$('cname').innerHTML=p.name;$('cmeta').innerHTML=p.meta;
  const st=start===undefined?0:start%p.pool.length;const order=[...p.pool.slice(st),...p.pool.slice(0,st)];
- strip.innerHTML=order.map(s=>`<img loading="lazy" src="${s.replace('t/','f/')}" alt="">`).join('');strip.scrollLeft=0;
+ strip.innerHTML=order.map(s=>`<img loading="lazy" src="${s.replace('t.jpg','.jpg')}" alt="">`).join('');strip.scrollLeft=0;
  $('card').classList.toggle('left',p.lon>-20);$('card').classList.add('open');drawMap(box,true);count();paintPlaces();if(innerWidth<=900)$('card').scrollIntoView({block:'nearest'})};
 const close=()=>{sel=null;$('card').classList.remove('open');drawMap(box,true);paintPlaces()};
 const paintPlaces=()=>{$('places').innerHTML=PL.map(p=>`<button type="button" data-k="${p.k}" aria-pressed="${sel===p.k}">${p.name}</button>`).join('')};
