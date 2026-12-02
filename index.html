@@ -58,6 +58,7 @@ html[data-lang=en] [lang=es],html:not([data-lang=en]) [lang=en]{display:none}
 .pvrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .pvrow img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:opacity .9s}
 .pvrow img.fade{opacity:0}
+.pvlab{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px;font-size:15px;color:#a7a49c}.pvlab b{color:#ecebe7;font-weight:600}
 .pvchap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .pvchap a{text-decoration:none;display:flex;flex-direction:column;gap:6px}
 .pvchap img{width:100%;aspect-ratio:3/4;object-fit:cover}
@@ -161,10 +162,9 @@ dialog button{position:fixed;top:max(16px,env(safe-area-inset-top,0px));left:16p
 <a class="door retr" href="#retratos"><img id="doorimg" src="f/bn-01.jpg" alt=""><div class="lab"><b><span lang="es">Retratos</span><span lang="en">Portraits</span></b><span lang="es">Blanco y negro · Color · Niños</span><span lang="en">Black and white · Colour · Children</span></div></a>
 <a class="door" href="#viaje"><img src="f/uy-01.jpg" alt=""><div class="lab"><b><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span></b><span lang="es">Capítulos −4 a 0</span><span lang="en">Chapters −4 to 0</span></div></a>
 </div>
-<section class="pv dark g"><div class="wrap"><div class="pvh"><h2 class="disp"><span lang="es">Retratos</span><span lang="en">Portraits</span></h2><a href="#retratos"><span lang="es">Ver todos</span><span lang="en">See all</span> →</a></div><div class="pvrow" id="pvret"></div></div></section>
-<section class="pv g"><div class="wrap"><div class="pvh"><h2 class="disp"><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span></h2><a href="#viaje"><span lang="es">Entrar</span><span lang="en">Enter</span> →</a></div><div class="pvchap" id="pvchap"></div></div></section>
+<section class="pv dark g"><div class="wrap"><div class="pvh"><h2 class="disp"><span lang="es">Retratos</span><span lang="en">Portraits</span></h2><a href="#retratos"><span lang="es">Ver todos</span><span lang="en">See all</span> →</a></div><div id="pvret"></div></div></section>
 <section class="pv g"><div class="wrap"><div class="pvh"><h2 class="disp"><span lang="es">Mapa</span><span lang="en">Map</span></h2><a href="#mapa"><span lang="es">Abrir el mapa</span><span lang="en">Open the map</span> →</a></div><div class="mapbox pvmap" id="pvmap" role="link" tabindex="0" aria-label="Mapa / Map" style="cursor:pointer"></div></div></section>
-<section class="pv g"><div class="wrap"><div class="pvh"><h2 class="disp"><span lang="es">Quién soy</span><span lang="en">About</span></h2><a href="#quien"><span lang="es">Leer</span><span lang="en">Read</span> →</a></div><p style="margin:0;color:var(--soft);font-size:17px;max-width:56ch"><span lang="es">Uruguayo, de la Fuerza Aérea al trabajo humanitario. Hoy en Pemba, Mozambique, con Peñarol de Pemba.</span><span lang="en">Uruguayan, from the Air Force to humanitarian work. Today in Pemba, Mozambique, with Peñarol de Pemba.</span></p></div></section>
+<section class="pv g"><div class="wrap"><div class="pvh"><h2 class="disp"><span lang="es">Quién soy</span><span lang="en">About</span></h2><a href="#quien"><span lang="es">Leer</span><span lang="en">Read</span> →</a></div><p style="margin:0;color:var(--soft);font-size:17px;max-width:56ch"><span lang="es">Caras, cuerpos, lugares, luces, sombras, cultura, historia, en un cuadro de 36 × 24 mm. Hoy el rollo está en Pemba, Mozambique.</span><span lang="en">Faces, bodies, places, light, shadow, culture, history, in a 36 × 24 mm frame. Today the roll is in Pemba, Mozambique.</span></p></div></section>
 </main>
 
 <template id="barT"><div class="bar g"><div class="wrap"><a class="logo" href="#">fotos a rollo</a><nav><a href="#retratos" data-r="retratos"><span lang="es">Retratos</span><span lang="en">Portraits</span></a><a href="#viaje" data-r="viaje"><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span></a><a href="#mapa" data-r="mapa"><span lang="es">Mapa</span><span lang="en">Map</span></a><a href="#quien" data-r="quien"><span lang="es">Quién soy</span><span lang="en">About</span></a></nav></div></div></template>
@@ -232,7 +232,6 @@ PL.forEach(p=>{p.pool=shuffle(p.pool);p.i=0});
 $('chapters').innerHTML=C.map(c=>`<article class="chap"><div class="side"><div class="n disp${c.inf?' inf':''}">${c.n}</div><h3>${c.name}</h3><div class="yrs">${c.yrs}</div></div><div class="flow">${c.imgs.map((s,i)=>`<img class="rv${i===0?' zoom':''}" loading="lazy" src="${s}" alt="">`).join('')}</div></article>`).join('');
 const fillWalls=()=>{['bn','co','ni'].forEach(k=>{$(k).innerHTML=shuffle(R36(k)).map(s=>`<img class="rv" loading="lazy" src="${s}" alt="">`).join('')});watch()};
 document.querySelectorAll('.slot').forEach(s=>s.replaceWith($('barT').content.cloneNode(true)));
-$('pvchap').innerHTML=C.map(c=>`<a href="#viaje"><img loading="lazy" src="${th(c.imgs[0])}" alt=""><b class="${c.inf?'inf':''}">${c.n}</b><span>${c.name}</span></a>`).join('');
 /* reveal */
 let io=null;
 const watch=()=>{const els=document.querySelectorAll('.rv:not(.in)');if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
@@ -243,14 +242,13 @@ if(!reduce)addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame
 const swap=(img,src)=>{if(reduce){img.src=src;return}img.classList.add('fade');setTimeout(()=>{const n=new Image();n.onload=n.onerror=()=>{img.src=src;img.classList.remove('fade')};n.src=src},800)};
 const bnPool=shuffle(R36('bn'));let di=0;
 $('doorimg').src=bnPool[0];
-const pvPool=shuffle([...R36('bn','t'),...R36('co','t'),...R36('ni','t')]);
-$('pvret').innerHTML=pvPool.slice(0,6).map(s=>`<img loading="lazy" src="${s}" alt="" class="${s.includes('/bn-')?'g':''}">`).join('');
-document.querySelectorAll('#pvret img.g').forEach(i=>i.style.filter='grayscale(1)');
-let pvi=6,slot=0;
+const RW=[['co',T('Color','Colour')],['bn',T('Blanco y negro','Black and white')],['ni',T('Niños','Children')]].map(([k,n])=>({k,n,pool:shuffle(R36(k,'t')),i:6}));
+$('pvret').innerHTML=RW.map(w=>`<div class="pvlab"><b>${w.n}</b><span>36 ${T('retratos','portraits')}</span></div><div class="pvrow" data-k="${w.k}">${w.pool.slice(0,6).map(s=>`<img loading="lazy" src="${s}" alt="">`).join('')}</div>`).join('');
+let slot=0;
 const view=()=>document.querySelector('[data-view].on')?.dataset.view;
 setInterval(()=>{if(document.hidden||reduce)return;const v=view();
  if(v==='home'){di=(di+1)%bnPool.length;swap($('doorimg'),bnPool[di]);
-  const imgs=$('pvret').children;const im=imgs[slot%imgs.length];const s=pvPool[pvi%pvPool.length];pvi++;slot++;swap(im,s);im.style.filter=s.includes('/bn-')?'grayscale(1)':''}
+  const w=RW[slot%3];const row=document.querySelector(`#pvret .pvrow[data-k="${w.k}"]`);const im=row.children[Math.floor(slot/3)%6];slot++;swap(im,w.pool[w.i++%w.pool.length])}
  if(v==='home'||v==='mapa')rotateThumbs();
 },4200);
 /* map */
