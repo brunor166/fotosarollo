@@ -198,7 +198,7 @@ dialog button{position:fixed;top:max(16px,env(safe-area-inset-top,0px));left:16p
 <div class="doors">
 <nav class="mark" aria-label="Menú"><a class="logo" href="#">fotos a rollo</a><a href="#retratos"><span lang="es">Retratos</span><span lang="en">Portraits</span></a><a href="#viaje"><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span></a><a href="#quien"><span lang="es">Quién soy</span><span lang="en">About</span></a></nav>
 <a class="door retr" href="#retratos"><img id="doorimg" src="f/bn-01.jpg" alt=""><div class="lab"><b><span lang="es">Retratos</span><span lang="en">Portraits</span></b><span lang="es">Blanco y negro · Color · Niños</span><span lang="en">Black and white · Colour · Children</span></div></a>
-<a class="door" href="#viaje"><img src="f/uy-01.jpg" alt=""><div class="lab"><b><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span></b><span lang="es">Capítulos −4 a 0</span><span lang="en">Chapters −4 to 0</span></div></a>
+<a class="door" href="#viaje"><img id="doorviaje" src="f/uy-01.jpg" alt=""><div class="lab"><b><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span></b><span lang="es">Capítulos −4 a 0</span><span lang="en">Chapters −4 to 0</span></div></a>
 </div>
 <a class="mosaic" href="#retratos" aria-label="Retratos / Portraits"><div class="tiles" id="tiles"></div><div class="lab"><b><span lang="es">Retratos</span><span lang="en">Portraits</span></b><span><span lang="es">Blanco y negro · Color · Niños</span><span lang="en">Black and white · Colour · Children</span></span><em><span lang="es">Entrar</span><span lang="en">Enter</span> →</em></div></a>
 <section class="pv g"><div class="wrap"><div class="pvh"><h2 class="disp"><span lang="es">Mapa</span><span lang="en">Map</span></h2><a href="#viaje"><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span> →</a></div><div class="mapbox pvmap" id="pvmap" role="link" tabindex="0" aria-label="Mapa / Map" style="cursor:pointer"></div></div></section>
@@ -277,6 +277,8 @@ if(!reduce)addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame
 const swap=(img,src)=>{if(reduce){img.src=src;return}img.classList.add('fade');setTimeout(()=>{const n=new Image();n.onload=n.onerror=()=>{img.src=src;img.classList.remove('fade')};n.src=src},800)};
 const bnPool=shuffle(R36('bn'));let di=0;
 $('doorimg').src=bnPool[0];
+const vjPool=shuffle(['uy','cd','es','jo','mz'].flatMap(k=>R36(k)));let vi=0;$('doorviaje').src=vjPool[0];
+setTimeout(()=>setInterval(()=>{if(document.hidden||reduce||view()!=='home')return;vi=(vi+1)%vjPool.length;swap($('doorviaje'),vjPool[vi])},4200),2100);
 const MP=shuffle([...R36('bn','t'),...R36('co','t'),...R36('ni','t')]);let mi=24;
 $('tiles').innerHTML=MP.slice(0,24).map(s=>`<span><img src="${s}" alt=""></span>`).join('');
 const view=()=>document.querySelector('[data-view].on')?.dataset.view;
