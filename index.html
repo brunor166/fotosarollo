@@ -158,8 +158,8 @@ dialog button{position:fixed;top:max(16px,env(safe-area-inset-top,0px));left:16p
 <main id="v-home" data-view="home">
 <div class="doors">
 <nav class="mark" aria-label="Menú"><a class="logo" href="#">fotos a rollo</a><a href="#retratos"><span lang="es">Retratos</span><span lang="en">Portraits</span></a><a href="#viaje"><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span></a><a href="#mapa"><span lang="es">Mapa</span><span lang="en">Map</span></a><a href="#quien"><span lang="es">Quién soy</span><span lang="en">About</span></a></nav>
-<a class="door retr" href="#retratos"><img id="doorimg" src="img/bn-02.jpg" alt=""><div class="lab"><b><span lang="es">Retratos</span><span lang="en">Portraits</span></b><span lang="es">Blanco y negro · Color</span><span lang="en">Black and white · Colour</span></div></a>
-<a class="door" href="#viaje"><img src="img/ab-01.jpg" alt=""><div class="lab"><b><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span></b><span lang="es">Capítulos −4 a 0</span><span lang="en">Chapters −4 to 0</span></div></a>
+<a class="door retr" href="#retratos"><img id="doorimg" src="f/bn-01.jpg" alt=""><div class="lab"><b><span lang="es">Retratos</span><span lang="en">Portraits</span></b><span lang="es">Blanco y negro · Color · Niños</span><span lang="en">Black and white · Colour · Children</span></div></a>
+<a class="door" href="#viaje"><img src="f/uy-01.jpg" alt=""><div class="lab"><b><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span></b><span lang="es">Capítulos −4 a 0</span><span lang="en">Chapters −4 to 0</span></div></a>
 </div>
 <section class="pv dark g"><div class="wrap"><div class="pvh"><h2 class="disp"><span lang="es">Retratos</span><span lang="en">Portraits</span></h2><a href="#retratos"><span lang="es">Ver todos</span><span lang="en">See all</span> →</a></div><div class="pvrow" id="pvret"></div></div></section>
 <section class="pv g"><div class="wrap"><div class="pvh"><h2 class="disp"><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span></h2><a href="#viaje"><span lang="es">Entrar</span><span lang="en">Enter</span> →</a></div><div class="pvchap" id="pvchap"></div></div></section>
@@ -171,10 +171,12 @@ dialog button{position:fixed;top:max(16px,env(safe-area-inset-top,0px));left:16p
 
 <section id="v-retratos" data-view="retratos"><div class="slot"></div><div class="g"><div class="wrap">
 <div class="head"><h2 class="disp"><span lang="es">Retratos</span><span lang="en">Portraits</span></h2><p><span lang="es">Las caras que me encontré en el camino. Sin nombres ni contexto: solo la mirada.</span><span lang="en">Faces I met along the way. No names, no context: just the gaze.</span></p></div>
-<div class="sub"><b><span lang="es">Blanco y negro</span><span lang="en">Black and white</span></b><span>18 <span lang="es">retratos</span><span lang="en">portraits</span></span></div>
+<div class="sub"><b><span lang="es">Blanco y negro</span><span lang="en">Black and white</span></b><span>36 <span lang="es">retratos</span><span lang="en">portraits</span></span></div>
 <div class="wall bn" id="bn"></div>
-<div class="sub"><b><span lang="es">Color</span><span lang="en">Colour</span></b><span>18 <span lang="es">retratos</span><span lang="en">portraits</span></span></div>
+<div class="sub"><b><span lang="es">Color</span><span lang="en">Colour</span></b><span>36 <span lang="es">retratos</span><span lang="en">portraits</span></span></div>
 <div class="wall" id="co"></div>
+<div class="sub"><b><span lang="es">Niños</span><span lang="en">Children</span></b><span>36 <span lang="es">retratos</span><span lang="en">portraits</span></span></div>
+<div class="wall" id="ni"></div>
 </div></div></section>
 
 <section id="v-viaje" data-view="viaje"><div class="slot"></div><div class="g"><div class="wrap">
@@ -206,32 +208,31 @@ dialog button{position:fixed;top:max(16px,env(safe-area-inset-top,0px));left:16p
 {
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
-const L=(k,a)=>a.map(n=>`img/${k}-${pad(n)}.jpg`);
-const P=(k,n)=>Array.from({length:n},(_,i)=>`img/pl-${k}-${i+1}.jpg`);
-const R18=k=>L(k,Array.from({length:18},(_,i)=>i+1));
+const R36=(k,d='f')=>Array.from({length:36},(_,i)=>`${d}/${k}-${pad(i+1)}.jpg`);
+const th=s=>s.replace('f/','t/');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const T=(es,en)=>`<span lang="es">${es}</span><span lang="en">${en}</span>`;
 const lang=()=>document.documentElement.dataset.lang||'es';
 const plain=h=>{const d=document.createElement('div');d.innerHTML=h;const s=d.querySelector(`[lang="${lang()}"]`);return (s||d).textContent};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const C=[
-{n:'−4',name:'Uruguay',yrs:'1988 – 2020',imgs:L('ab',[13,1,2,10,12,8,33,19,20])},
-{n:'−3',name:'Congo',yrs:'2020 – 2021',imgs:L('ab',[28,26,27,25])},
-{n:'−2',name:T('España','Spain'),yrs:'2021 – 2022',imgs:L('ab',[3,4,5,6,9,11,31])},
-{n:'−1',name:T('Jordania','Jordan'),yrs:'2022 – 2023',imgs:L('jo',[2,1,3,4,5,6])},
-{n:'0',name:'Mozambique',yrs:T('2023 – hoy','2023 – today'),imgs:L('ab',[36,34,35,38,37,24,30])}];
+{n:'−4',name:'Uruguay',yrs:'1988 – 2020',imgs:R36('uy')},
+{n:'−3',name:'Congo',yrs:'2020 – 2021',imgs:R36('cd')},
+{n:'−2',name:T('España','Spain'),yrs:'2021 – 2022',imgs:R36('es')},
+{n:'−1',name:T('Jordania','Jordan'),yrs:'2022 – 2023',imgs:R36('jo')},
+{n:'0',name:'Mozambique',yrs:T('2023 – hoy','2023 – today'),imgs:R36('mz')}];
 const PL=[
-{k:'uy',name:'Uruguay',meta:T('Capítulo −4 · 1988 – 2020','Chapter −4 · 1988 – 2020'),lon:-56.2,lat:-34.9,route:1,pool:[...P('uy',6),...C[0].imgs]},
-{k:'cd',name:'Congo',meta:T('Capítulo −3 · 2020 – 2021','Chapter −3 · 2020 – 2021'),lon:29.2,lat:-1.7,route:2,pool:[...P('cd',5),...C[1].imgs]},
-{k:'es',name:T('España','Spain'),meta:T('Capítulo −2 · 2021 – 2022','Chapter −2 · 2021 – 2022'),lon:2.2,lat:41.4,route:3,pool:[...P('es',5),...C[2].imgs]},
-{k:'jo',name:T('Jordania','Jordan'),meta:T('Capítulo −1 · 2022 – 2023','Chapter −1 · 2022 – 2023'),lon:35.9,lat:31.9,route:4,pool:[...P('jo',6),...C[3].imgs]},
-{k:'mz',name:'Mozambique',meta:T('Capítulo 0 · 2023 – hoy','Chapter 0 · 2023 – today'),lon:40.5,lat:-13,route:5,pool:[...P('mz',6),...C[4].imgs]}];
+{k:'uy',name:'Uruguay',meta:T('Capítulo −4 · 1988 – 2020','Chapter −4 · 1988 – 2020'),lon:-56.2,lat:-34.9,route:1,pool:R36('uy','t')},
+{k:'cd',name:'Congo',meta:T('Capítulo −3 · 2020 – 2021','Chapter −3 · 2020 – 2021'),lon:29.2,lat:-1.7,route:2,pool:R36('cd','t')},
+{k:'es',name:T('España','Spain'),meta:T('Capítulo −2 · 2021 – 2022','Chapter −2 · 2021 – 2022'),lon:2.2,lat:41.4,route:3,pool:R36('es','t')},
+{k:'jo',name:T('Jordania','Jordan'),meta:T('Capítulo −1 · 2022 – 2023','Chapter −1 · 2022 – 2023'),lon:35.9,lat:31.9,route:4,pool:R36('jo','t')},
+{k:'mz',name:'Mozambique',meta:T('Capítulo 0 · 2023 – hoy','Chapter 0 · 2023 – today'),lon:40.5,lat:-13,route:5,pool:R36('mz','t')}];
 PL.forEach(p=>{p.pool=shuffle(p.pool);p.i=0});
 /* pages */
 $('chapters').innerHTML=C.map(c=>`<article class="chap"><div class="side"><div class="n disp${c.inf?' inf':''}">${c.n}</div><h3>${c.name}</h3><div class="yrs">${c.yrs}</div></div><div class="flow">${c.imgs.map((s,i)=>`<img class="rv${i===0?' zoom':''}" loading="lazy" src="${s}" alt="">`).join('')}</div></article>`).join('');
-const fillWalls=()=>{['bn','co'].forEach(k=>{$(k).innerHTML=shuffle(R18(k)).map(s=>`<img class="rv" loading="lazy" src="${s}" alt="">`).join('')});watch()};
+const fillWalls=()=>{['bn','co','ni'].forEach(k=>{$(k).innerHTML=shuffle(R36(k)).map(s=>`<img class="rv" loading="lazy" src="${s}" alt="">`).join('')});watch()};
 document.querySelectorAll('.slot').forEach(s=>s.replaceWith($('barT').content.cloneNode(true)));
-$('pvchap').innerHTML=C.map(c=>`<a href="#viaje"><img loading="lazy" src="${c.imgs[0]}" alt=""><b class="${c.inf?'inf':''}">${c.n}</b><span>${c.name}</span></a>`).join('');
+$('pvchap').innerHTML=C.map(c=>`<a href="#viaje"><img loading="lazy" src="${th(c.imgs[0])}" alt=""><b class="${c.inf?'inf':''}">${c.n}</b><span>${c.name}</span></a>`).join('');
 /* reveal */
 let io=null;
 const watch=()=>{const els=document.querySelectorAll('.rv:not(.in)');if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
@@ -240,9 +241,9 @@ let tick=0;const upd=()=>{tick=0;const h=innerHeight;document.querySelectorAll('
 if(!reduce)addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(upd)}},{passive:true});
 /* rotating images */
 const swap=(img,src)=>{if(reduce){img.src=src;return}img.classList.add('fade');setTimeout(()=>{const n=new Image();n.onload=n.onerror=()=>{img.src=src;img.classList.remove('fade')};n.src=src},800)};
-const bnPool=shuffle(R18('bn'));let di=0;
+const bnPool=shuffle(R36('bn'));let di=0;
 $('doorimg').src=bnPool[0];
-const pvPool=shuffle([...R18('bn'),...R18('co')]);
+const pvPool=shuffle([...R36('bn','t'),...R36('co','t'),...R36('ni','t')]);
 $('pvret').innerHTML=pvPool.slice(0,6).map(s=>`<img loading="lazy" src="${s}" alt="" class="${s.includes('/bn-')?'g':''}">`).join('');
 document.querySelectorAll('#pvret img.g').forEach(i=>i.style.filter='grayscale(1)');
 let pvi=6,slot=0;
@@ -281,7 +282,7 @@ const strip=$('strip');
 const count=()=>{const n=strip.children.length;if(!n)return;const i=Math.round(strip.scrollLeft/(strip.children[0].offsetWidth+8));$('count').textContent=`${Math.min(n,i+1)} / ${n}`};
 const open=(k,start)=>{const p=PL.find(x=>x.k===k);if(!p)return;sel=k;$('cname').innerHTML=p.name;$('cmeta').innerHTML=p.meta;
  const st=start===undefined?0:start%p.pool.length;const order=[...p.pool.slice(st),...p.pool.slice(0,st)];
- strip.innerHTML=order.map(s=>`<img src="${s}" alt="">`).join('');strip.scrollLeft=0;
+ strip.innerHTML=order.map(s=>`<img loading="lazy" src="${s.replace('t/','f/')}" alt="">`).join('');strip.scrollLeft=0;
  $('card').classList.toggle('left',p.lon>-20);$('card').classList.add('open');drawMap(box,true);count();paintPlaces();if(innerWidth<=900)$('card').scrollIntoView({block:'nearest'})};
 const close=()=>{sel=null;$('card').classList.remove('open');drawMap(box,true);paintPlaces()};
 const paintPlaces=()=>{$('places').innerHTML=PL.map(p=>`<button type="button" data-k="${p.k}" aria-pressed="${sel===p.k}">${p.name}</button>`).join('')};
@@ -311,7 +312,7 @@ addEventListener('hashchange',route);
 setLang(startL);route();
 /* lightbox */
 const dlg=$('zoom'),zi=$('zimg');
-document.body.addEventListener('click',e=>{const t=e.target;if(t.tagName==='IMG'&&t.closest('.wall,.flow,.strip')){zi.src=t.src;zi.style.filter=t.closest('.bn')?'grayscale(1)':'';try{dlg.showModal()}catch(_){}}});
+document.body.addEventListener('click',e=>{const t=e.target;if(t.tagName==='IMG'&&t.closest('.wall,.flow,.strip')){zi.src=t.src.replace('/t/','/f/');zi.style.filter=t.closest('.bn')?'grayscale(1)':'';try{dlg.showModal()}catch(_){}}});
 $('close').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 }
