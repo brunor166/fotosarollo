@@ -185,8 +185,11 @@ dialog button{position:fixed;top:max(16px,env(safe-area-inset-top,0px));left:16p
 @media(max-width:640px){.gh{grid-template-columns:minmax(0,1fr)}.gh .cov{grid-template-columns:repeat(3,minmax(0,1fr))}.gh .cov img:nth-child(n+4){display:none}}
 /* chapters: collapsed shows 3 photos */
 .chap:not(.open) .flow img:nth-child(n+4){display:none}
-.chap .open-btn{margin-top:18px;min-height:44px;padding:0 16px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;border-radius:22px}
-.chap .open-btn:hover{border-color:var(--amber);color:var(--amber)}
+.chap .open-btn{margin-top:22px;min-height:60px;padding:0 28px;border:2px solid #121212;background:#121212;color:#fff;font:600 19px Inter,sans-serif;cursor:pointer;border-radius:30px;animation:blink 1.6s steps(1,end) infinite}
+@keyframes blink{0%{background:#121212;color:#fff}50%{background:#fff;color:#121212}}
+.chap .open-btn:hover,.chap .open-btn:focus-visible{animation-play-state:paused}
+.chap.open .open-btn{animation:none;background:transparent;color:var(--ink);border-color:var(--line);font-size:16px;min-height:48px}
+@media(prefers-reduced-motion:reduce){.chap .open-btn{animation:none}}
 .card .go{display:inline-block;margin-top:8px;font-size:14px;color:var(--amber);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;font-family:inherit}
 #v-viaje .mapwrap{padding-bottom:clamp(24px,4vw,48px)}
 </style>
