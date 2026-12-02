@@ -141,6 +141,7 @@ html[data-lang=en] [lang=es],html:not([data-lang=en]) [lang=en]{display:none}
 .essay{max-width:52ch;margin-top:clamp(56px,8vw,120px);padding:20px 0 clamp(40px,6vw,80px);border-top:1px solid var(--line)}.essay p{font-size:15px;line-height:1.6;margin:0 0 10px;color:var(--soft)}
 .about h3{font:500 clamp(36px,4.5vw,60px)/.95 Archivo,sans-serif;font-stretch:66%;margin:0 0 14px}
 .about p{margin:0 0 12px;color:var(--soft);font-size:17px;max-width:46ch}
+.about .pen{width:100%;aspect-ratio:3/2;object-fit:cover;margin:4px 0 16px;cursor:zoom-in}
 .pend{display:inline-block;font-size:13px;color:var(--amber);border:1px solid currentColor;padding:2px 8px;border-radius:2px;margin-bottom:12px}
 footer{border-top:1px solid var(--line);padding-block:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--soft);font-size:14px}
 dialog{border:0;padding:0;background:transparent;max-width:min(94vw,820px)}
@@ -200,6 +201,7 @@ dialog button{position:fixed;top:max(16px,env(safe-area-inset-top,0px));left:16p
 <a class="door" href="#viaje"><img src="f/uy-01.jpg" alt=""><div class="lab"><b><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span></b><span lang="es">Capítulos −4 a 0</span><span lang="en">Chapters −4 to 0</span></div></a>
 </div>
 <a class="mosaic" href="#retratos" aria-label="Retratos / Portraits"><div class="tiles" id="tiles"></div><div class="lab"><b><span lang="es">Retratos</span><span lang="en">Portraits</span></b><span><span lang="es">Blanco y negro · Color · Niños</span><span lang="en">Black and white · Colour · Children</span></span><em><span lang="es">Entrar</span><span lang="en">Enter</span> →</em></div></a>
+<section class="pv g"><div class="wrap"><div class="pvh"><h2 class="disp"><span lang="es">Mapa</span><span lang="en">Map</span></h2><a href="#viaje"><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span> →</a></div><div class="mapbox pvmap" id="pvmap" role="link" tabindex="0" aria-label="Mapa / Map" style="cursor:pointer"></div></div></section>
 <section class="pv g"><div class="wrap"><div class="pvh"><h2 class="disp"><span lang="es">Quién soy</span><span lang="en">About</span></h2><a href="#quien"><span lang="es">Leer</span><span lang="en">Read</span> →</a></div><p style="margin:0;color:var(--soft);font-size:17px;max-width:56ch"><span lang="es">Nací en Uruguay en 1988. Desde 2016 la fotografía forma parte de mi vida cotidiana. Hoy vivo en Pemba, Cabo Delgado.</span><span lang="en">I was born in Uruguay in 1988. Since 2016 photography has been part of my everyday life. Today I live in Pemba, Cabo Delgado.</span></p></div></section>
 </main>
 
@@ -226,7 +228,7 @@ dialog button{position:fixed;top:max(16px,env(safe-area-inset-top,0px));left:16p
 <div class="head"><h2 class="disp" style="font-size:clamp(56px,9vw,140px)"><span lang="es">Quién soy</span><span lang="en">About</span></h2></div>
 <div class="about">
 <div><p lang="es">Soy Bruno Rodríguez, nací en Uruguay en 1988.</p><p lang="en">I am Bruno Rodríguez, born in Uruguay in 1988.</p><p lang="es">Mi primer acercamiento a la fotografía fue en la Fuerza Aérea Uruguaya, donde trabajé en fotografía aérea y aprendí los fundamentos de la fotografía analógica. Me llamó la atención el proceso, la espera del revelado y el cuidado que requiere cada fotografía. Siendo una persona bastante impulsiva, encontré en estas limitaciones un desafío que hizo aún más interesante la experiencia.</p><p lang="en">My first approach to photography was in the Uruguayan Air Force, where I worked in aerial photography and learned the fundamentals of film photography. I was drawn to the process, the wait for the development and the care that each photograph requires. Being a rather impulsive person, I found in these limitations a challenge that made the experience even more interesting.</p><p lang="es">Desde 2016 la fotografía forma parte de mi vida cotidiana. Lo que comenzó como un pasatiempo se convirtió en una pasión y en un proceso de aprendizaje que continúa hasta hoy.</p><p lang="en">Since 2016 photography has been part of my everyday life. What began as a hobby became a passion and a learning process that continues to this day.</p><p lang="es">He tenido la oportunidad de vivir en diferentes países y contextos, siempre acompañado de una cámara. La fotografía me ha ayudado a conocer mejor los lugares donde vivo, entender sus dinámicas y observar con mayor atención lo que sucede a mi alrededor.</p><p lang="en">I have had the chance to live in different countries and contexts, always with a camera. Photography has helped me know the places where I live better, understand how they work and pay closer attention to what happens around me.</p><p lang="es">Desde 2023 trabajo en organizaciones internacionales de ayuda humanitaria en el norte de Mozambique, una región afectada por el conflicto armado. Actualmente vivo en Pemba, Cabo Delgado.</p><p lang="en">Since 2023 I have worked with international humanitarian organisations in northern Mozambique, a region affected by armed conflict. I currently live in Pemba, Cabo Delgado.</p></div>
-<div><h3>Peñarol de Pemba</h3><span class="pend"><span lang="es">Texto en preparación</span><span lang="en">Text in progress</span></span><p><span lang="es">Cómo empezó, quiénes juegan y en qué estamos ahora.</span><span lang="en">How it started, who plays, and where we are now.</span></p></div>
+<div><h3>Peñarol de Pemba</h3><img class="pen" src="m/penarol.jpg" alt="Club Atlético Peñarol de Pemba" loading="lazy"><p lang="es">En septiembre de 2026, a partir de mi vínculo con la comunidad local y mi afición por el fútbol, nació el Club Atlético Peñarol de Pemba.</p><p lang="en">In September 2026, out of my bond with the local community and my love of football, Club Atlético Peñarol de Pemba was born.</p><p lang="es">La iniciativa surgió al conocer a un grupo de jóvenes que se organizaban para jugar al fútbol con sus propios medios. Me propusieron asumir la presidencia del equipo y encontré allí una oportunidad de involucrarme en la comunidad desde un lugar diferente al de mi trabajo.</p><p lang="en">It started when I met a group of young men who were organising themselves to play football with their own means. They asked me to become the team's president, and I saw in it a chance to be involved in the community from a place different from my work.</p><p lang="es">Juntos comenzamos a construir un club, acondicionando la cancha, consiguiendo equipamiento y desarrollando una identidad propia, inspirada en los colores y la cultura de Peñarol de Uruguay.</p><p lang="en">Together we began to build a club: preparing the pitch, finding equipment and developing an identity of our own, inspired by the colours and culture of Peñarol in Uruguay.</p><p lang="es">Más allá de lo deportivo, el proyecto busca fortalecer el sentido de pertenencia, el trabajo colectivo y la participación de la comunidad. Creo que ayudar no consiste únicamente en proporcionar recursos, sino también en compartir tiempo, asumir responsabilidades y construir algo en conjunto.</p><p lang="en">Beyond sport, the project aims to strengthen a sense of belonging, collective work and community participation. I believe helping is not only about providing resources, but also about sharing time, taking on responsibilities and building something together.</p><p lang="es">Como en otros aspectos de mi vida, la fotografía me acompaña en este proceso, documentando el crecimiento del club, sus protagonistas y la relación que se ha ido construyendo entre dos lugares geográficamente distantes, pero unidos por el fútbol.</p><p lang="en">As in other parts of my life, photography goes with me through this process, documenting the club's growth, its people and the bond that has formed between two places far apart, yet joined by football.</p></div>
 </div>
 <footer><span>Bruno Rodríguez · fotosarollo.com</span><span>Instagram <a href="https://www.instagram.com/fotosarollo/">@fotosarollo</a></span></footer>
 </div></div></section>
@@ -281,7 +283,7 @@ const view=()=>document.querySelector('[data-view].on')?.dataset.view;
 setInterval(()=>{if(document.hidden||reduce)return;const v=view();
  if(v==='home'){di=(di+1)%bnPool.length;swap($('doorimg'),bnPool[di]);
 }
- if(v==='viaje')rotateThumbs();
+ if(v==='viaje'||v==='home')rotateThumbs();
  if(v==='retratos'){const ks=['bn','co','ni'].filter(k=>!document.querySelector(`.grp[data-k="${k}"]`).classList.contains('open'));if(ks.length){const k=ks[Math.floor(Math.random()*ks.length)],g=GP[k],ims=document.querySelectorAll(`.grp[data-k="${k}"] .cov img`);swap(ims[Math.floor(Math.random()*ims.length)],g.pool[g.i++%36])}}
 },4200);
 setInterval(()=>{if(document.hidden||reduce||view()!=='home')return;const ts=[...document.querySelectorAll('#tiles img')].filter(i=>i.offsetParent);const im=ts[Math.floor(Math.random()*ts.length)];if(im){swap(im,MP[mi++%MP.length]);im.style.transform=im.style.transform?'':'scale(1.12)'}},1100);
@@ -299,15 +301,15 @@ const drawMap=(box,full)=>{const W=box.clientWidth,H=box.clientHeight;if(!W)retu
   return `<g><circle class="pin${p.route?'':' trip'}${sel===p.k?' sel':''}"${full?` tabindex="0" role="button" aria-label="${nm}" data-k="${p.k}"`:''} cx="${x}" cy="${y}" r="${R}"/>${small||!full?'':`<text x="${tx}" y="${y-4}" text-anchor="${an}">${nm}</text><text class="ch" x="${tx}" y="${y+14}" text-anchor="${an}">${plain(p.meta)}</text>`}</g>`}).join('');
  const svg=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><g class="land">${dots}</g><path class="route" d="${d}"/>${pins}</svg>`;
  const host=box.querySelector('.mapsvg')||box;host.innerHTML=svg;
- if(full){const th=box.querySelector('.thumbs')||Object.assign(box.appendChild(document.createElement('div')),{className:'thumbs'});
+ if(full||box.id==='pvmap'){const th=box.querySelector('.thumbs')||Object.assign(box.appendChild(document.createElement('div')),{className:'thumbs'});
   th.style.setProperty('--t',tS+'px');
   th.innerHTML=PL.map(p=>{const x=px(p.lon),y=py(p.lat),lft=p.lab?p.lab==='l':p.lon<20;let left=lft?x+12:x-12-tS,top=Math.max(4,Math.min(H-tS-4,y-tS/2));if(p.tb==='below'){left=Math.max(4,x-tS/2);top=Math.min(H-tS-4,y+14)}
    return `<button type="button" data-k="${p.k}" aria-label="${plain(p.name)}" style="left:${left}px;top:${top}px"${full?'':' tabindex="-1"'}><img src="${p.pool[p.i%p.pool.length]}" alt=""></button>`}).join('')}
 };
-const box=$('map');
-const draw=()=>drawMap(box,true);
-new ResizeObserver(()=>drawMap(box,true)).observe(box);
-const rotateThumbs=()=>{const host=box;const bs=host.querySelectorAll('.thumbs button');if(!bs.length)return;
+const box=$('map'),pv=$('pvmap');
+const draw=()=>{drawMap(box,true);drawMap(pv,false)};
+new ResizeObserver(()=>drawMap(box,true)).observe(box);new ResizeObserver(()=>drawMap(pv,false)).observe(pv);
+const rotateThumbs=()=>{const host=view()==='viaje'?box:pv;const bs=host.querySelectorAll('.thumbs button');if(!bs.length)return;
  const b=bs[Math.floor(Math.random()*bs.length)];const p=PL.find(x=>x.k===b.dataset.k);p.i++;swap(b.querySelector('img'),p.pool[p.i%p.pool.length])};
 /* card */
 const strip=$('strip');
@@ -321,6 +323,8 @@ const paintPlaces=()=>{$('places').innerHTML=PL.map(p=>`<button type="button" da
 paintPlaces();
 box.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const p=PL.find(x=>x.k===b.dataset.k);open(b.dataset.k,b.tagName==='BUTTON'?p.i:0)});
 box.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.k&&e.target.tagName!=='BUTTON'){e.preventDefault();open(e.target.dataset.k)}});
+pv.addEventListener('click',e=>{const b=e.target.closest('[data-k]');location.hash='viaje';if(b){const p=PL.find(x=>x.k===b.dataset.k);setTimeout(()=>{open(p.k,p.i);$('map').scrollIntoView({block:'center'})},80)}});
+pv.addEventListener('keydown',e=>{if(e.key==='Enter')location.hash='viaje'});
 $('cgo').addEventListener('click',()=>{const k=sel;close();openChap(k,true)});
 $('places').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(b.dataset.k)});
 $('cx').addEventListener('click',close);
@@ -343,7 +347,7 @@ addEventListener('hashchange',route);
 setLang(startL);route();
 /* lightbox */
 const dlg=$('zoom'),zi=$('zimg');
-document.body.addEventListener('click',e=>{const t=e.target;if(t.tagName==='IMG'&&t.closest('.wall,.flow,.strip')){zi.src=t.src.replace('/t/','/f/');zi.style.filter=t.closest('.bn')?'grayscale(1)':'';try{dlg.showModal()}catch(_){}}});
+document.body.addEventListener('click',e=>{const t=e.target;if(t.tagName==='IMG'&&t.closest('.wall,.flow,.strip,.about')){zi.src=t.src.replace('/t/','/f/');zi.style.filter=t.closest('.bn')?'grayscale(1)':'';try{dlg.showModal()}catch(_){}}});
 $('close').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 }
