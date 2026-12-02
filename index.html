@@ -185,8 +185,7 @@ dialog button{position:fixed;top:max(16px,env(safe-area-inset-top,0px));left:16p
 @media(max-width:640px){.gh{grid-template-columns:minmax(0,1fr)}.gh .cov{grid-template-columns:repeat(3,minmax(0,1fr))}.gh .cov img:nth-child(n+4){display:none}}
 /* chapters: collapsed shows 3 photos */
 .chap:not(.open) .flow img:nth-child(n+4){display:none}
-.chap .open-btn{margin-top:22px;min-height:60px;padding:0 28px;border:2px solid #121212;background:#121212;color:#fff;font:600 19px Inter,sans-serif;cursor:pointer;border-radius:30px;animation:blink 3s ease-in-out infinite}
-@keyframes blink{0%,100%{background:#121212;color:#fff}50%{background:#fff;color:#121212}}
+.chap .open-btn{margin-top:22px;min-height:60px;padding:0 28px;border:2px solid #121212;background:#121212;color:#fff;font:600 19px Inter,sans-serif;cursor:pointer;border-radius:30px}
 .chap .open-btn:hover,.chap .open-btn:focus-visible{animation-play-state:paused}
 .chap.open .open-btn{animation:none;background:transparent;color:var(--ink);border-color:var(--line);font-size:16px;min-height:48px}
 @media(prefers-reduced-motion:reduce){.chap .open-btn{animation:none}}
