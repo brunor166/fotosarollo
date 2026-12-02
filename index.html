@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>fotos a rollo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+img{max-width:100%}
+
+/* VOICE occasion, hushed: a personal photo diary in first person
+   IDEA a film diary in two parts: five chapters of a life, then a wall of portraits
+   PICTURE the opening trio of frames under the name
+   COLOUR white ground, near-black ink, each chapter tinted by its own place
+   TYPE Archivo condensed display + Inter text
+   LAYOUT laptop: chapter text left, photos right; phone: text, then photos */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121313);--ink:light-dark(#141414,#ecebe8);--soft:light-dark(#57554f,#aaa79f);--line:light-dark(#e6e3dc,#2a2b2b);--tile:light-dark(#f2f0ea,#1c1d1d);--accent:light-dark(#2f6f86,#8cc3d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;padding-block:20px;border-bottom:1px solid var(--line)}
+.logo{font:700 22px/1 Archivo,sans-serif;font-stretch:75%;text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+h1{font:600 clamp(44px,7vw,92px)/1 Archivo,sans-serif;font-stretch:78%;letter-spacing:-.02em;margin:0;max-width:13ch}
+.lede{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.lede p{margin:0;font-size:17px;color:var(--soft);max-width:46ch}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,14px)}
+.trio img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--tile)}
+.part-title{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:8px}
+.part-title h2{font:600 clamp(36px,5vw,64px)/1 Archivo,sans-serif;font-stretch:78%;letter-spacing:-.02em;margin:0}
+.part-title p{margin:0;color:var(--soft);max-width:52ch}
+.toc{display:flex;gap:8px 20px;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none;font-size:15px}
+.toc a{text-decoration:none;color:var(--soft)}
+.toc a:hover{color:var(--ink)}
+.chap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);padding-block:clamp(32px,4vw,56px);border-bottom:1px solid var(--line);scroll-margin-top:16px}
+.chap .num{font:600 15px Inter,sans-serif;color:var(--c,var(--accent));margin-bottom:6px}
+.chap h3{font:600 clamp(32px,4vw,52px)/1 Archivo,sans-serif;font-stretch:80%;letter-spacing:-.02em;margin:0 0 18px}
+.chap .text p{margin:0 0 14px;font-size:17px;max-width:58ch}
+.chap .text .when{color:var(--soft);font-size:14px;margin-bottom:18px}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}
+.photos img,.wall img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--tile);cursor:zoom-in}
+.photos img:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;height:100%}
+.wallhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:clamp(32px,4vw,56px) 0 16px}
+.wallhead h3{font:600 clamp(28px,3.5vw,40px)/1 Archivo,sans-serif;font-stretch:80%;margin:0}
+.wallhead span{color:var(--soft);font-size:15px}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.wall.bn img{filter:grayscale(1)}
+.note{font-size:13px;color:var(--soft);margin:24px 0 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:24px}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,760px)}
+dialog::backdrop{background:rgba(10,10,10,.88)}
+dialog img{display:block;max-width:100%;max-height:86vh}
+dialog button{position:fixed;top:max(16px,env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:22px;border:0;background:#fff;color:#141414;font-size:22px;cursor:pointer}
+@media(max-width:900px){.chap{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.lede{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(3,minmax(0,1fr))}nav ul{gap:16px}}
+</style>
+</head>
+<body>
+
+
+<div class="band" style="padding-block:0"><div class="wrap">
+<nav>
+<a class="logo" href="#top">fotos a rollo</a>
+<ul><li><a href="#diario">Diario</a></li><li><a href="#retratos">Retratos</a></li><li><a href="#contacto">Contacto</a></li></ul>
+</nav>
+</div></div>
+
+<header class="band" id="top"><div class="wrap">
+<div class="lede">
+<h1>Un diario en película, desde 2018.</h1>
+<p>Soy Bruno. La fotografía fue mi forma de escapar de la rutina, del trabajo y de no tener tiempo propio. Estas son las fotos de esa vida, en el orden en que pasaron.</p>
+</div>
+<div class="trio">
+<img src="img/uy-02.jpg" alt="Delta de un río visto desde el aire">
+<img src="img/uy-01.jpg" alt="Autorretrato con la cámara reflejado en un ojo de pez">
+<img src="img/uy-03.jpg" alt="Costa de arena vista desde el aire">
+</div>
+</div></header>
+
+<section class="band" id="diario" style="padding-top:0"><div class="wrap">
+<div class="part-title"><h2>Diario</h2><p>Cinco capítulos, cinco lugares. Contado por mí.</p></div>
+<ul class="toc" id="toc"></ul>
+<div id="chapters"></div>
+</div></section>
+
+<section class="band" id="retratos" style="padding-top:0"><div class="wrap">
+<div class="part-title"><h2>Retratos</h2><p>Las caras que me encontré en el camino. Sin contexto, solo la mirada.</p></div>
+<div class="wallhead"><h3>Blanco y negro</h3><span id="nbn"></span></div>
+<div class="wall bn" id="bn"></div>
+<div class="wallhead"><h3>Color</h3><span id="nco"></span></div>
+<div class="wall" id="co"></div>
+<p class="note">Borrador: imágenes tomadas de capturas de Instagram y textos provisionales. En la versión final van los escaneos originales y mis propias palabras.</p>
+</div></section>
+
+<footer class="band" id="contacto"><div class="wrap">
+<span>Bruno Rodríguez · fotosarollo.com</span>
+<span>Instagram <a href="https://www.instagram.com/fotosarollo/">@fotosarollo</a></span>
+</div></footer>
+
+<dialog id="zoom"><button type="button" id="close" aria-label="Cerrar">×</button><img id="zimg" alt=""></dialog>
+
+<script>
+{
+const chapters=[
+{id:'uruguay',n:1,name:'Uruguay',k:'uy',c:'#2f6f86',count:12,skip:[1,2,3],
+ when:'Montevideo y Maldonado',
+ text:['Crecí mirando el cielo desde una pista. En la Fuerza Aérea aprendí disciplina, a trabajar en equipo y a no perder la calma cuando algo sale mal.','La cámara llegó como una salida. Los días libres eran para cargar un rollo y caminar sin rumbo. Ahí empecé a mirar distinto: primero desde arriba, después a la altura de la gente.','Lo que aprendí con el uniforme me sirvió para todo lo que vino después. Este capítulo es esa transición.']},
+{id:'congo',n:2,name:'Congo',k:'cd',c:'#4a4a48',count:9,
+ when:'República Democrática del Congo',
+ text:['Llegué al Congo para trabajar en lo humanitario. La primera imagen que tengo es desde el avión: la ciudad pegada al lago.','Ahí la fotografía se volvió blanco y negro. Caminos de tierra, controles, helicópteros. Fotografiar era una forma de ordenar lo que veía.']},
+{id:'espana',n:3,name:'España',k:'es',c:'#a0634b',count:9,
+ when:'Barcelona',
+ text:['Una pausa para estudiar. Barcelona fue tiempo para pensar, leer y volver a mirar cosas pequeñas: una fachada, unas flores, una galería.']},
+{id:'jordania',n:4,name:'Jordania',k:'jo',c:'#b07a4f',count:9,
+ when:'Amán, Petra y Wadi Rum',
+ text:['Piedra, desierto y una ciudad que sube por las colinas. En Jordania la luz cambia todo: el rosado de la tarde sobre Amán, la sombra larga en Petra.']},
+{id:'mozambique',n:5,name:'Mozambique',k:'mz',c:'#b8862f',count:12,
+ when:'Pemba, Cabo Delgado',
+ text:['Hoy vivo en Pemba. Los dhows salen al amanecer y vuelven con la marea. Trabajo en Cabo Delgado, en una provincia marcada por el conflicto y los desplazamientos.','Este capítulo sigue abierto. Lo voy escribiendo mientras pasa.']}];
+const pad=n=>String(n).padStart(2,'0');
+const imgs=(k,count,skip=[])=>Array.from({length:count},(_,i)=>i+1).filter(i=>!skip.includes(i)).map(i=>`img/${k}-${pad(i)}.jpg`);
+document.getElementById('toc').innerHTML=chapters.map(c=>`<li><a href="#${c.id}">${c.n}. ${c.name}</a></li>`).join('');
+document.getElementById('chapters').innerHTML=chapters.map(c=>{
+  const list=c.k==='uy'?imgs('uy',12,c.skip):imgs(c.k,c.count);
+  return `<article class="chap" id="${c.id}" style="--c:${c.c}"><div class="text"><div class="num">Capítulo ${c.n}</div><h3>${c.name}</h3><div class="when">${c.when}</div>${c.text.map(t=>`<p>${t}</p>`).join('')}</div><div class="photos">${list.map((s,i)=>`<img loading="lazy" src="${s}" alt="${c.name}, foto ${i+1}">`).join('')}</div></article>`;
+}).join('');
+const wall=(id,k,n)=>{document.getElementById(id).innerHTML=imgs(k,n).map((s,i)=>`<img loading="lazy" src="${s}" alt="Retrato ${i+1}">`).join('');document.getElementById('n'+id).textContent=n+' retratos'};
+wall('bn','bn',18);wall('co','co',18);
+const dlg=document.getElementById('zoom'),zi=document.getElementById('zimg');
+document.body.addEventListener('click',e=>{const t=e.target;if(t.tagName==='IMG'&&t.closest('.photos,.wall')){zi.src=t.src;zi.alt=t.alt;zi.style.filter=t.closest('.bn')?'grayscale(1)':'';try{dlg.showModal()}catch(_){}}});
+document.getElementById('close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+}
+</script>
+
+</body>
+</html>
