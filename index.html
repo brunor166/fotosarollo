@@ -215,16 +215,33 @@ dialog .zn:hover,dialog .zn:focus-visible{background:#fff;color:#121212}
 @media(prefers-reduced-motion:reduce){.chap .open-btn{animation:none}}
 .card .go{display:inline-block;margin-top:8px;font-size:14px;color:var(--amber);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;font-family:inherit}
 #v-viaje .mapwrap{padding-bottom:clamp(24px,4vw,48px)}
+
+/* logo */
+.lg{display:block;height:auto;width:auto}
+.mark a.logo{padding:6px 10px!important}.mark a.logo .lg{height:36px}
+.bar .logo .lg{height:34px;filter:invert(1)}
+#v-retratos .bar .logo .lg,#v-moz .bar .logo .lg{filter:none}
+footer.site .fl .lg{display:inline-block;vertical-align:middle;margin-right:12px;height:26px;filter:invert(1);opacity:.75}
+/* intro: a roll being loaded */
+#intro{position:fixed;inset:0;z-index:200;background:#0b0b0b;display:flex;align-items:center;justify-content:center;animation:introOut .7s cubic-bezier(.7,0,.2,1) 1.5s forwards}
+#intro::before,#intro::after{content:"";position:absolute;left:0;right:0;height:46px;background:radial-gradient(closest-side,#2a2a28 62%,transparent 66%) 0 50%/38px 22px repeat-x;animation:sprocket 2.2s linear infinite}
+#intro::before{top:4vh}#intro::after{bottom:4vh;animation-direction:reverse}
+#intro img{width:min(52vw,440px);opacity:0;transform:scale(.96);animation:introIn .8s ease-out .15s forwards}
+@keyframes introIn{to{opacity:1;transform:none}}
+@keyframes introOut{to{transform:translateY(-100%)}}
+@keyframes sprocket{to{background-position:-76px 50%}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><img src="m/logo.png" alt=""></div>
 
 
 <div class="lng" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="pt" aria-pressed="false">PT</button></div>
 
 <main id="v-home" data-view="home">
 <div class="doors">
-<nav class="mark" aria-label="Menú"><a class="logo" href="#">fotos a rollo</a><a href="#retratos"><span lang="es">Retratos</span><span lang="en">Portraits</span><span lang="pt">Retratos</span></a><a href="#viaje"><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span><span lang="pt">Viagem no tempo</span></a><a href="#mozambique"><span lang="es">Mozambique</span><span lang="en">Mozambique</span><span lang="pt">Moçambique</span></a><a href="#quien"><span lang="es">Quién soy</span><span lang="en">About</span><span lang="pt">Quem sou</span></a></nav>
+<nav class="mark" aria-label="Menú"><a class="logo" href="#"><img class="lg" src="m/logo.png" alt="fotos a rollo" width="692" height="383"></a><a href="#retratos"><span lang="es">Retratos</span><span lang="en">Portraits</span><span lang="pt">Retratos</span></a><a href="#viaje"><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span><span lang="pt">Viagem no tempo</span></a><a href="#mozambique"><span lang="es">Mozambique</span><span lang="en">Mozambique</span><span lang="pt">Moçambique</span></a><a href="#quien"><span lang="es">Quién soy</span><span lang="en">About</span><span lang="pt">Quem sou</span></a></nav>
 <a class="door retr" href="#retratos"><img id="doorimg" src="f/bn-01.jpg" alt=""><div class="lab"><b><span lang="es">Retratos</span><span lang="en">Portraits</span><span lang="pt">Retratos</span></b><span lang="es">Blanco y negro · Color · Niños</span><span lang="en">Black and white · Colour · Children</span><span lang="pt">Preto e branco · Cor · Crianças</span></div></a>
 <a class="door" href="#viaje"><img id="doorviaje" src="f/uy-01.jpg" alt=""><div class="lab"><b><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span><span lang="pt">Viagem no tempo</span></b><span lang="es">Capítulos −4 a 0</span><span lang="en">Chapters −4 to 0</span><span lang="pt">Capítulos −4 a 0</span></div></a>
 </div>
@@ -233,7 +250,7 @@ dialog .zn:hover,dialog .zn:focus-visible{background:#fff;color:#121212}
 
 </main>
 
-<template id="barT"><div class="bar g"><div class="wrap"><a class="logo" href="#">fotos a rollo</a><nav><a href="#retratos" data-r="retratos"><span lang="es">Retratos</span><span lang="en">Portraits</span><span lang="pt">Retratos</span></a><a href="#viaje" data-r="viaje"><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span><span lang="pt">Viagem no tempo</span></a><a href="#mozambique" data-r="mozambique"><span lang="es">Mozambique</span><span lang="en">Mozambique</span><span lang="pt">Moçambique</span></a><a href="#quien" data-r="quien"><span lang="es">Quién soy</span><span lang="en">About</span><span lang="pt">Quem sou</span></a></nav></div></div></template>
+<template id="barT"><div class="bar g"><div class="wrap"><a class="logo" href="#"><img class="lg" src="m/logo.png" alt="fotos a rollo" width="692" height="383"></a><nav><a href="#retratos" data-r="retratos"><span lang="es">Retratos</span><span lang="en">Portraits</span><span lang="pt">Retratos</span></a><a href="#viaje" data-r="viaje"><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span><span lang="pt">Viagem no tempo</span></a><a href="#mozambique" data-r="mozambique"><span lang="es">Mozambique</span><span lang="en">Mozambique</span><span lang="pt">Moçambique</span></a><a href="#quien" data-r="quien"><span lang="es">Quién soy</span><span lang="en">About</span><span lang="pt">Quem sou</span></a></nav></div></div></template>
 
 <section id="v-retratos" data-view="retratos"><div class="slot"></div><div class="g"><div class="wrap">
 <div class="head"><h2 class="disp"><span lang="es">Retratos</span><span lang="en">Portraits</span><span lang="pt">Retratos</span></h2><p><span lang="es">Las caras que me encontré en el camino. Sin nombres ni contexto: solo la mirada.</span><span lang="en">Faces I met along the way. No names, no context: just the gaze.</span><span lang="pt">Os rostos que encontrei pelo caminho. Sem nomes nem contexto: só o olhar.</span></p></div>
@@ -264,12 +281,13 @@ dialog .zn:hover,dialog .zn:focus-visible{background:#fff;color:#121212}
 </div>
 </div></div></section>
 
-<footer class="site g"><div class="wrap"><span>© <span id="yr">2026</span> fotos a rollo · Bruno Rodríguez. <span lang="es">Todos los derechos reservados.</span><span lang="en">All rights reserved.</span><span lang="pt">Todos os direitos reservados.</span></span><span><a href="mailto:fotosarollo@gmail.com">fotosarollo@gmail.com</a> · Instagram <a href="https://www.instagram.com/fotosarollo/" target="_blank" rel="noopener">@fotosarollo</a></span></div></footer>
+<footer class="site g"><div class="wrap"><span class="fl"><img class="lg" src="m/logo.png" alt="" width="692" height="383">© <span id="yr">2026</span> fotos a rollo · Bruno Rodríguez. <span lang="es">Todos los derechos reservados.</span><span lang="en">All rights reserved.</span><span lang="pt">Todos os direitos reservados.</span></span><span><a href="mailto:fotosarollo@gmail.com">fotosarollo@gmail.com</a> · Instagram <a href="https://www.instagram.com/fotosarollo/" target="_blank" rel="noopener">@fotosarollo</a></span></div></footer>
 <dialog id="zoom"><button type="button" id="close" aria-label="Cerrar / Close">×</button><button type="button" class="zn" id="zprev" aria-label="Anterior / Previous">←</button><img id="zimg" alt=""><button type="button" class="zn" id="znext" aria-label="Siguiente / Next">→</button><span id="zcount"></span></dialog>
 
 <script>
 {
 const $=id=>document.getElementById(id);
+(()=>{const it=document.getElementById('intro');if(!it)return;let seen=false;try{seen=sessionStorage.getItem('intro')==='1';sessionStorage.setItem('intro','1')}catch(_){}if(seen||location.hash.length>1){it.remove();return}setTimeout(()=>it.remove(),2400);it.addEventListener('click',()=>it.remove())})();
 try{document.getElementById('yr').textContent=new Date().getFullYear()}catch(_){}
 const pad=n=>String(n).padStart(2,'0');
 const R36=(k,d='f')=>Array.from({length:36},(_,i)=>`${d}/${k}-${pad(i+1)}.jpg`);
