@@ -101,6 +101,8 @@ html[data-lang=en] [lang=es],html[data-lang=en] [lang=pt],html[data-lang=pt] [la
 .head h2{font-size:clamp(64px,12vw,180px);margin:0}
 .head p{margin:12px 0 0;color:var(--soft);max-width:52ch;font-size:17px}
 /* portraits */
+#v-moz{position:relative;isolation:isolate}
+#v-moz::before{content:"";position:fixed;inset:0;background:url(m/curvas.png) center/cover no-repeat;opacity:.16;pointer-events:none;z-index:-1}
 #v-retratos,#v-moz{background:var(--night);color:#ecebe7;min-height:100svh}
 #v-retratos .head p,#v-moz .head p{color:#a7a49c}
 .sub{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid #2a2a29;padding-top:14px;margin:0 0 14px;color:#a7a49c;font-size:15px}
