@@ -222,16 +222,16 @@ dialog .zn:hover,dialog .zn:focus-visible{background:#fff;color:#121212}
 
 <main id="v-home" data-view="home">
 <div class="doors">
-<nav class="mark" aria-label="Menú"><a class="logo" href="#">fotos a rollo</a><a href="#retratos"><span lang="es">Retratos</span><span lang="en">Portraits</span></a><a href="#viaje"><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span></a><a href="#mozambique"><span lang="es">Mozambique</span><span lang="en">Mozambique</span></a><a href="#quien"><span lang="es">Quién soy</span><span lang="en">About</span></a></nav>
-<a class="door retr" href="#retratos"><img id="doorimg" src="f/bn-01.jpg" alt=""><div class="lab"><b><span lang="es">Retratos</span><span lang="en">Portraits</span></b><span lang="es">Blanco y negro · Color · Niños</span><span lang="en">Black and white · Colour · Children</span></div></a>
+<nav class="mark" aria-label="Menú"><a class="logo" href="#">fotos a rollo</a><a href="#mozambique">Mozambique</a><a href="#viaje"><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span></a><a href="#retratos"><span lang="es">Retratos</span><span lang="en">Portraits</span></a><a href="#quien"><span lang="es">Quién soy</span><span lang="en">About</span></a></nav>
+<a class="door" href="#mozambique"><img id="doorimg" src="f/mzco-01.jpg" alt=""><div class="lab"><b>Mozambique</b><span lang="es">Cabo Delgado · 2023 – hoy</span><span lang="en">Cabo Delgado · 2023 – today</span></div></a>
 <a class="door" href="#viaje"><img id="doorviaje" src="f/uy-01.jpg" alt=""><div class="lab"><b><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span></b><span lang="es">Capítulos −4 a 0</span><span lang="en">Chapters −4 to 0</span></div></a>
 </div>
-<a class="mosaic" href="#mozambique" aria-label="Mozambique"><div class="tiles" id="tiles"></div><div class="lab"><b>Mozambique</b><span><span lang="es">Cabo Delgado · 2023 – hoy</span><span lang="en">Cabo Delgado · 2023 – today</span></span><em><span lang="es">Entrar</span><span lang="en">Enter</span> →</em></div></a>
+<a class="mosaic" href="#retratos" aria-label="Retratos / Portraits"><div class="tiles" id="tiles"></div><div class="lab"><b><span lang="es">Retratos</span><span lang="en">Portraits</span></b><span><span lang="es">Blanco y negro · Color · Niños</span><span lang="en">Black and white · Colour · Children</span></span><em><span lang="es">Entrar</span><span lang="en">Enter</span> →</em></div></a>
 <section class="pv g"><div class="wrap"><div class="pvh"><h2 class="disp"><span lang="es">Mapa</span><span lang="en">Map</span></h2><a href="#viaje"><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span> →</a></div><div class="mapbox pvmap" id="pvmap" role="link" tabindex="0" aria-label="Mapa / Map" style="cursor:pointer"></div></div></section>
 
 </main>
 
-<template id="barT"><div class="bar g"><div class="wrap"><a class="logo" href="#">fotos a rollo</a><nav><a href="#retratos" data-r="retratos"><span lang="es">Retratos</span><span lang="en">Portraits</span></a><a href="#viaje" data-r="viaje"><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span></a><a href="#mozambique" data-r="mozambique">Mozambique</a><a href="#quien" data-r="quien"><span lang="es">Quién soy</span><span lang="en">About</span></a></nav></div></div></template>
+<template id="barT"><div class="bar g"><div class="wrap"><a class="logo" href="#">fotos a rollo</a><nav><a href="#mozambique" data-r="mozambique">Mozambique</a><a href="#viaje" data-r="viaje"><span lang="es">Viaje en el tiempo</span><span lang="en">Time travel</span></a><a href="#retratos" data-r="retratos"><span lang="es">Retratos</span><span lang="en">Portraits</span></a><a href="#quien" data-r="quien"><span lang="es">Quién soy</span><span lang="en">About</span></a></nav></div></div></template>
 
 <section id="v-retratos" data-view="retratos"><div class="slot"></div><div class="g"><div class="wrap">
 <div class="head"><h2 class="disp"><span lang="es">Retratos</span><span lang="en">Portraits</span></h2><p><span lang="es">Las caras que me encontré en el camino. Sin nombres ni contexto: solo la mirada.</span><span lang="en">Faces I met along the way. No names, no context: just the gaze.</span></p></div>
@@ -297,7 +297,7 @@ $('chapters').addEventListener('click',e=>{const b=e.target.closest('.open-btn')
 const GP={};['bn','co','ni','mzbn','mzco'].forEach(k=>{GP[k]={pool:shuffle(R36(k,'t')),i:6};document.querySelector(`.grp[data-k="${k}"] .cov`).innerHTML=GP[k].pool.slice(0,6).map(s=>`<img loading="lazy" src="${s}" alt="">`).join('')});
 document.querySelectorAll('.grp .gh').forEach(b=>b.addEventListener('click',()=>{const g=b.closest('.grp'),k=g.dataset.k,w=$(k),op=!g.classList.contains('open');g.classList.toggle('open',op);w.hidden=!op;b.setAttribute('aria-expanded',op);b.querySelector('.more').innerHTML=op?T('Cerrar','Close'):T('Ver los 36','See all 36');if(op&&!w.children.length){w.innerHTML=shuffle(R36(k)).map(s=>`<img class="rv" loading="lazy" src="${s}" alt="">`).join('');watch()}if(!op)g.scrollIntoView({block:'start'})}));
 const fillWalls=()=>{};
-const MP=shuffle([...R36('mzbn','t'),...R36('mzco','t')]);let mi=24;
+const MP=shuffle([...R36('bn','t'),...R36('co','t'),...R36('ni','t')]);let mi=24;
 $('tiles').innerHTML=MP.slice(0,24).map(s=>`<span><img src="${s}" alt=""></span>`).join('');
 setInterval(()=>{if(document.hidden||reduce||view()!=='home')return;const ts=[...document.querySelectorAll('#tiles img')].filter(i=>i.offsetParent);const im=ts[Math.floor(Math.random()*ts.length)];if(im){swap(im,MP[mi++%MP.length]);im.style.transform=im.style.transform?'':'scale(1.12)'}},1100);
 document.querySelectorAll('.slot').forEach(s=>s.replaceWith($('barT').content.cloneNode(true)));
@@ -309,7 +309,7 @@ let tick=0;const upd=()=>{tick=0;const h=innerHeight;document.querySelectorAll('
 if(!reduce)addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(upd)}},{passive:true});
 /* rotating images */
 const swap=(img,src)=>{if(reduce){img.src=src;return}img.classList.add('fade');setTimeout(()=>{const n=new Image();n.onload=n.onerror=()=>{img.src=src;img.classList.remove('fade')};n.src=src},800)};
-const bnPool=shuffle(R36('bn'));let di=0;
+const bnPool=shuffle([...R36('mzbn'),...R36('mzco')]);let di=0;
 $('doorimg').src=bnPool[0];
 const vjPool=shuffle(['uy','cd','es','jo','mz'].flatMap(k=>R36(k)));let vi=0;$('doorviaje').src=vjPool[0];
 setTimeout(()=>setInterval(()=>{if(document.hidden||reduce||view()!=='home')return;vi=(vi+1)%vjPool.length;swap($('doorviaje'),vjPool[vi])},4200),2100);
